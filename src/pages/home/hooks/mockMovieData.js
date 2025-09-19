@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import * as moviesService from '../../../services/api/movies';
 
 export const useMockMovieData = () => {
 
@@ -6,29 +7,18 @@ export const useMockMovieData = () => {
     movies: [],
   });
 
-  useEffect(() => {
-
-    const generateMovieData = (count = 7) => {
-      return Array.from({ length: count }, (_, i) => {
-        const movieNumber = i + 1;
-        
-        return {
-          id: movieNumber,
-          title: `Movie Title ${movieNumber}`,
-          rating: (4.0 + Math.random()).toFixed(1) + '/5',
-          type: Math.random() < 0.5 ? 'Movie' : 'Series',
-          wideBannerImg: `/banner-wide/${movieNumber}.png`,
-          bannerImg: `/banner/${movieNumber}.png`,
-          isNewEpisode: Math.random() < 0.5,
-          isTop10: Math.random() < 0.3,
-        };
-      });
+useEffect(() => {
+    const fetchMovieData = async () => {
+      try {
+  const data = await moviesService.getMovies();
+  setMovieData({ movies: data });
+      } catch (error) {
+        console.error('Error fetching movie data:', error);
+      }
     };
-
-    setMovieData({
-      movies: generateMovieData(7),
-    });
+    fetchMovieData();
   }, []);
+
 
   return movieData;
 };

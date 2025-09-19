@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import Header from '../../components/shared/Header';
 import HeroSection from './components/HeroSection';
 import ContinueWatching from './components/ContinueWatching';
@@ -12,9 +12,15 @@ import { useAuthContext } from '../../components/AuthProvider';
 
 const Home = () => {
   const movieData = useMockMovieData();
-  console.log('movieData:', movieData.movies);
   const { isAuthenticated, user } = useAuthContext();
-  console.log('isAuthenticated:', isAuthenticated, 'username:', user?.username);
+
+  useEffect(() => {
+    console.log('movieData:', movieData.movies);
+  }, [movieData.movies]);
+
+  useEffect(() => {
+    console.log('isAuthenticated:', isAuthenticated, 'username:', user?.username);
+  }, [isAuthenticated, user?.username]);
 
   return (
     <div className="bg-[#181A1C] text-white font-[Lato] min-h-screen">
