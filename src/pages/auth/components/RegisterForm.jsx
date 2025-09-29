@@ -65,7 +65,7 @@ const RegisterForm = ({ onSubmit }) => {
     setIsLoading(true);
     try {
       await onSubmit(formData);
-    } catch (error) {
+    } catch {
       setErrors({ general: "Registrasi gagal. Silakan coba lagi." });
     } finally {
       setIsLoading(false);

@@ -5,7 +5,6 @@ const InputField = ({
   value, 
   onChange, 
   error, 
-  required = false,
   disabled = false 
 }) => (
   <div className="flex flex-col space-y-[6px] md:space-y-2">

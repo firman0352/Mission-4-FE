@@ -55,7 +55,7 @@ const LoginForm = ({ onSubmit }) => {
     setIsLoading(true);
     try {
       await onSubmit(formData);
-    } catch (error) {
+    } catch {
       setErrors({ general: "Login gagal. Silakan coba lagi." });
     } finally {
       setIsLoading(false);
