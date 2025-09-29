@@ -1,26 +1,16 @@
-import { useState, useEffect } from 'react';
-import * as moviesService from '../../../services/api/movies';
+import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchMovies } from '../../../store/redux/slices/moviesSlice.js';
 
 export const useMockMovieData = () => {
+  const dispatch = useDispatch();
+  const { movies, loading, error } = useSelector((state) => state.movies);
 
-  const [movieData, setMovieData] = useState({
-    movies: [],
-  });
+  useEffect(() => {
+    dispatch(fetchMovies());
+  }, [dispatch]);
 
-useEffect(() => {
-    const fetchMovieData = async () => {
-      try {
-  const data = await moviesService.getMovies();
-  setMovieData({ movies: data });
-      } catch (error) {
-        console.error('Error fetching movie data:', error);
-      }
-    };
-    fetchMovieData();
-  }, []);
-
-
-  return movieData;
+  return { movies, loading, error };
 };
 
 export default useMockMovieData;

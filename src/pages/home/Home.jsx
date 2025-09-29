@@ -7,12 +7,11 @@ import TrendingFilms from './components/TrendingFilms';
 import NewReleases from './components/NewReleases';
 import Footer from '../../components/shared/Footer';
 import useMockMovieData from './hooks/mockMovieData';
-import { useContext } from 'react';
-import { useAuthContext } from '../../components/AuthProvider';
+import { useSelector } from 'react-redux';
 
 const Home = () => {
   const movieData = useMockMovieData();
-  const { isAuthenticated, user } = useAuthContext();
+  const { isAuthenticated, user } = useSelector((state) => state.auth);
 
   useEffect(() => {
     console.log('movieData:', movieData.movies);
