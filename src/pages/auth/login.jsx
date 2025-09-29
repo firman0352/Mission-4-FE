@@ -1,11 +1,12 @@
 import { useNavigate } from "react-router";
-import { useAuthContext } from "../../components/AuthProvider";
+import { useDispatch } from "react-redux";
+import { login } from "../../store/redux/slices/authSlice.js";
 import AuthLayout from "./components/AuthLayout";
 import LoginForm from "./components/LoginForm";
 
 const Login = () => {
   const navigate = useNavigate();
-  const { login } = useAuthContext();
+  const dispatch = useDispatch();
 
   const handleLogin = async (formData) => {
     try {
@@ -18,8 +19,8 @@ const Login = () => {
       // For demo purposes, let's assume login is successful
       // In a real app, you'd validate credentials with your backend
       if (formData.username && formData.password) {
-        // Use the context login function
-        login({ username: formData.username });
+        // Dispatch login action
+        dispatch(login({ username: formData.username }));
         
         // Redirect to dashboard or home page
         navigate('/');

@@ -1,12 +1,14 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link } from "react-router";
-import { useAuthContext } from "../AuthProvider";
+import { useSelector, useDispatch } from 'react-redux';
+import { logout } from '../../store/redux/slices/authSlice.js';
 
 const Header = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
   const avatarRef = useRef(null);
-  const { isAuthenticated, logout } = useAuthContext();
+  const { isAuthenticated } = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -32,7 +34,7 @@ const Header = () => {
   };
 
   const handleLogout = () => {
-    logout();
+    dispatch(logout());
     setIsDropdownOpen(false);
     // Optionally redirect to login page
   };
