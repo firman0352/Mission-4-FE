@@ -12,15 +12,6 @@ const MyListView = ({ filteredItems, onStatusChange, onRemove }) => {
     };
   };
 
-  const getStatusColor = (status) => {
-    switch (status) {
-      case 'Plan to Watch': return 'bg-yellow-600/20 text-yellow-400 border-yellow-500/30';
-      case 'Watching': return 'bg-blue-600/20 text-blue-400 border-blue-500/30';
-      case 'Watched': return 'bg-green-600/20 text-green-400 border-green-500/30';
-      default: return 'bg-gray-600/20 text-gray-400 border-gray-500/30';
-    }
-  };
-
   if (filteredItems.length === 0) {
     return (
       <div className="text-center py-16">
